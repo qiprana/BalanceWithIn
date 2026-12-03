@@ -1,4 +1,5 @@
 name: Initialize BalanceWithIn from DailyAffirmations
+# One-time copy: source stays unchanged, videos and player retained.
 
 on:
   push:
