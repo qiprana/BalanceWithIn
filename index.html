@@ -1,99 +1,106 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="BalanceWithIn by AatmikJoy — exploring emotional awareness, reflection, and deeper self-connection.">
-<title>BalanceWithIn | Home</title>
-<link rel="stylesheet" href="styles.css?v=20261201-unified">
-<link rel="stylesheet" href="innerdivine-theme.css?v=20261201b">
-<link rel="stylesheet" href="innerdivine-nav.css?v=20261202-font-restored">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="BalanceWithIn — a gentle space to notice, express, reflect, and practice daily.">
+<title>BalanceWithIn · Today</title>
 <style>
-/* Home page styled to match Connect: gentle hero, centered introduction,
-   ivory content panels, plum serif headings and restrained gold details. */
-.home-content{max-width:1180px;margin:0 auto}
-.home-content.home-preamble{max-width:1060px}
-.home-content>.intro{max-width:735px;margin:0 auto 24px;text-align:center;font:400 1.09rem/1.7 Georgia,"Times New Roman",serif;color:#756571}
-.home-panel{max-width:1100px;margin:0 auto;padding:30px clamp(22px,3vw,42px);border:1px solid #e5d5c7;border-radius:22px;background:#fffaf5;color:#533d50}
-.home-preamble .home-panel{max-width:980px}
-.home-eyebrow{margin:0 0 10px;color:#aa8237;font:600 .77rem/1.2 Georgia,"Times New Roman",serif;letter-spacing:.12em;text-transform:uppercase}
-.home-panel h2{margin:0 0 16px;color:#5d4056;font:italic 500 clamp(2rem,3.6vw,3rem)/1.2 Georgia,"Times New Roman",serif}
-.home-panel>p,.home-panel .home-option p{color:#6c5868;font:400 1rem/1.62 Georgia,"Times New Roman",serif}
-.home-panel .home-panel-intro{margin:0 0 20px}
-.home-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.home-option{display:flex;flex-direction:column;gap:8px;min-width:0;padding:clamp(18px,2vw,27px);border:1px solid #eadacd;border-radius:17px;background:#fffdf9}
-.home-option:nth-child(2){background:#fbf4f6}
-.home-option h3{margin:0;color:#62435d;font:italic 600 clamp(1.55rem,2vw,1.95rem)/1.25 Georgia,"Times New Roman",serif}
-.home-option .home-option-subtitle{margin:0;color:#a27b35;font:600 .91rem/1.4 Georgia,"Times New Roman",serif}
-.home-option p{margin:0 0 6px;flex:1}
-.home-option .home-link{display:inline-flex;align-items:center;align-self:flex-start;justify-content:center;margin-top:auto;padding:15px 20px;border:1px solid #bca0b0;border-radius:999px;color:#684a64;background:#fffaf5;text-decoration:none;font:600 1.14rem/1.3 Georgia,"Times New Roman",serif}
-.home-option .home-link:hover{background:#f5e9ee}
-.home-next-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:13px;margin:24px auto 0}
-.home-next-links a{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border:1px solid #c9a9b8;border-radius:999px;background:#fffaf5;color:#684a64;text-decoration:none;font:600 .96rem/1.2 Georgia,"Times New Roman",serif}
-.home-next-links a:hover{background:#f5e9ee}
-.home-preamble{padding-top:5px}
-.home-preamble .home-panel{background:rgba(255,250,245,.92)}
-.home-preamble .home-panel h2{margin-bottom:17px}
-.home-preamble .home-panel>p:not(.home-eyebrow){margin:0 0 15px;text-align:left;font:400 1.02rem/1.72 Georgia,"Times New Roman",serif;color:#6c5868}
-.home-preamble .home-panel>p:last-child{margin-bottom:0}
-@media(max-width:680px){
- .home-content>.intro{font-size:1rem}
- .home-panel{padding:22px 18px}
- .home-options{grid-template-columns:1fr;gap:12px}
- .home-option{padding:19px}
-}
-@media(min-width:681px) and (max-width:950px){.home-options{grid-template-columns:1fr 1fr}} 
-.home-option{min-height:260px}.home-option p{font-size:1.06rem;line-height:1.6}.home-option .home-link{width:100%;font-size:1.12rem}.home-panel-intro{font-size:1.15rem!important}
-
-.home-personalize .home-panel{background:linear-gradient(115deg,#fffaf5,#fbf2f3)}
-.home-personalize h2{font-size:clamp(1.8rem,3vw,2.45rem)}
-.home-personalize .personalize-intro{font:400 1.1rem/1.6 Georgia,"Times New Roman",serif;color:#6c5868;max-width:780px;margin:0 0 18px}
-.home-personalize .personalize-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px}
-.home-personalize .personalize-step{padding:17px;border:1px solid #e6d7cb;background:#fffdf9;border-radius:15px;color:#60465b;font:400 1rem/1.5 Georgia,"Times New Roman",serif}
-.home-personalize .personalize-step strong{display:block;margin-bottom:6px;font-size:1.12rem;color:#5d4056}
-.home-personalize .personalize-link{display:inline-flex;align-items:center;justify-content:center;padding:14px 23px;border-radius:999px;background:#76536d;color:#fff;text-decoration:none;font:600 1.1rem/1.3 Georgia,"Times New Roman",serif}
-.home-personalize .personalize-link:hover{background:#5c3c56}
-@media(max-width:700px){.home-personalize .personalize-steps{grid-template-columns:1fr}.home-personalize .personalize-link{width:100%}}
-</style>
-</head>
-<body>
-<nav class="site-nav" aria-label="Main navigation">
-<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>BalanceWithIn</strong><small>Establishing Deeper Connection</small></span></a>
-<a href="index.html" class="active" aria-current="page">Home</a>
-<a href="about.html">About</a>
-<a href="why-affirmations.html">Why Affirmations?</a>
-<a href="affirmations.html#core">Daily Practice</a>
-<a href="custom-affirmations.html">Personalize Affirmations</a>
-<a href="connect.html">Connect</a>
-</nav>
-<header class="hero"><p class="eyebrow">An AatmikJoy Exploration</p><h1>BalanceWithIn</h1><p class="theme-line">Establishing Deeper Connection</p><p class="subtitle">Come as you are. Notice, explore, express, reflect, and nourish your inner world.</p><p class="creator">An AatmikJoy exploration · Original affirmation practice by Surinder Batra</p></header>
-<main>
-
-<section class="section home-content" aria-labelledby="home-choose-title">
-<div class="home-panel">
-<p class="home-eyebrow">Begin here</p>
-<h2 id="home-choose-title">Begin Your Journey Within</h2>
-<p class="home-panel-intro">BalanceWithIn is growing into a space to understand your emotions, reflect, and nourish yourself through small daily habits. Begin with an affirmation practice while the new guided journey takes shape.</p>
-<div class="home-options">
-<article class="home-option"><h3>Universal Affirmations</h3><p class="home-option-subtitle">A shared daily practice</p><p>Listen to the seven foundational affirmations, or focus on one.</p><a class="home-link" href="affirmations.html#core">Begin Practice →</a></article>
-<article class="home-option"><h3>30-Day Journey</h3><p class="home-option-subtitle">A day-by-day practice</p><p>Choose today's affirmation and track your journey.</p><a class="home-link" href="affirmations.html#journey">Continue Journey →</a></article>
-<article class="home-option"><h3>Custom Affirmations</h3><p class="home-option-subtitle">For your present needs</p><p>Choose affirmations for specific situations, relationships, or qualities you wish to nurture.</p><a class="home-link" href="affirmations.html#custom">Begin Practice →</a></article>
-</div></div><div class="home-next-links"><a href="about.html">About BalanceWithIn</a><a href="why-affirmations.html">Why Affirmations?</a><a href="connect.html">Connect with Surinder ji</a></div>
-</section>
-<section class="section home-content home-personalize" aria-labelledby="personalize-title">
-<div class="home-panel">
-<p class="home-eyebrow">Make it your own</p>
-<h2 id="personalize-title">Personalize Your Affirmation</h2>
-<p class="personalize-intro">Bring a situation from your own life into the practice. Reflect on what would help, then shape a meaningful affirmation around the quality or action you want to nurture.</p>
-<div class="personalize-steps">
-<div class="personalize-step"><strong>1 · Your situation</strong>What would you like to address?</div>
-<div class="personalize-step"><strong>2 · Your intention</strong>What quality or action would help?</div>
-<div class="personalize-step"><strong>3 · Your affirmation</strong>Express that intention with gratitude.</div>
-</div>
-<a class="personalize-link" href="custom-affirmations.html#custom-how">Learn to Personalize →</a>
-</div>
-</section>
+:root{font-family:Georgia,"Times New Roman",serif;color:#513d4b;background:#fcf8f3;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;line-height:1.55;background:linear-gradient(180deg,#f9efea,#fcf8f3 270px)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:200}
+header{background:rgba(252,248,243,.97);border-bottom:1px solid #e8d8ce;position:sticky;top:0;z-index:20}
+.nav{max-width:1200px;margin:auto;padding:12px 22px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.brand{margin-right:auto;text-decoration:none;display:flex;align-items:center;gap:10px}.brand .symbol{color:#b88d47;font-size:2rem}
+.brand strong{display:block;font-size:1.38rem;font-variant:small-caps;font-weight:500;line-height:1.1}.brand small{display:block;color:#a37c43;font-style:italic;font-size:.78rem}
+.nav-links{display:flex;gap:12px;flex-wrap:wrap}.nav-links a{padding:8px 2px;text-decoration:none;border-bottom:2px solid transparent}.nav-links a.current{border-color:#bc904d;font-weight:700}
+main{max-width:1130px;margin:auto;padding:30px 20px 80px}.intro{margin:0 0 24px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;color:#a57d42;font:700 .72rem Arial,sans-serif}
+h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.18;font-style:italic;color:#5b3c56;margin:8px 0}.intro p{max-width:740px;margin:8px 0;color:#765e6c;font-size:1.08rem}
+.panel{background:rgba(255,253,249,.94);border:1px solid #e9d9ce;border-radius:19px;padding:23px;box-shadow:0 3px 12px #5c3c5210}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.full{grid-column:1/-1}
+h2{color:#65485e;font-size:1.55rem;font-weight:500;font-style:italic;margin:0 0 8px}h3{font-size:1.05rem;color:#65485e;margin:0 0 7px}
+.helper{font-size:.94rem;color:#806b79;margin:0 0 17px}label{display:block;font-size:.94rem;font-weight:600;margin:12px 0 6px}
+textarea,input[type=text],input[type=date],select{width:100%;border:1px solid #d9c5cb;border-radius:11px;background:#fffdfb;padding:11px 12px;color:#513d4b;min-height:43px}
+textarea{resize:vertical;min-height:92px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid #79536e;border-radius:100px;background:#78546e;color:white;padding:10px 18px;min-height:42px;font-size:.93rem;font-weight:600}
+.btn.light{background:#fffaf7;color:#694a61;border-color:#cfb7c1}.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #ae8546;outline-offset:2px}
+.prompt{border-left:3px solid #c7a66c;background:#fbf4ee;padding:13px 17px;margin:10px 0 14px;border-radius:0 12px 12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #d7c1ca;background:#fffaf8;padding:8px 13px;border-radius:100px;color:#68485f}.chip[aria-pressed=true]{background:#74506b;color:#fff;border-color:#74506b}
+.subtle{color:#896d7d;font-size:.85rem}.save-status{color:#536b51;font-size:.85rem;min-height:1.1em;margin-top:9px}
+.list{padding:0;margin:12px 0 0;list-style:none}.list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eee1df;overflow-wrap:anywhere}.list li:last-child{border:0}
+.list li span{flex:1;white-space:pre-wrap}.icon-btn{border:1px solid #e5d1d7;border-radius:8px;background:#fffaf8;color:#725367;padding:3px 9px}
+.plan-entry{display:grid;grid-template-columns:1fr auto;gap:8px}.list input[type=checkbox]{margin-top:6px;accent-color:#78546e}
+.section-view[hidden]{display:none!important}.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tool-link{padding:19px;border:1px solid #e3ced4;background:#fffaf8;border-radius:14px;text-decoration:none;display:block}.tool-link strong{display:block;color:#65435b;margin-bottom:5px}.tool-link span{font-size:.9rem;color:#7a6472}
+.date-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}.date-row input{max-width:190px}
+.note{margin-top:24px;color:#8b7580;font-size:.81rem}.meter{height:8px;background:#eee2df;border-radius:8px;overflow:hidden}.meter div{height:100%;background:#b18c8d;width:0;transition:width .2s}
+@media(max-width:760px){.layout,.tool-grid{grid-template-columns:1fr}.full{grid-column:auto}.nav{gap:10px}.nav-links{width:100%;justify-content:space-between;gap:4px}.nav-links a{font-size:.9rem}.panel{padding:18px}main{padding:22px 14px 70px}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="nav" aria-label="Main navigation"><a class="brand" href="#today"><span class="symbol" aria-hidden="true">❀</span><span><strong>BalanceWithIn</strong><small>Establishing Deeper Connection</small></span></a><div class="nav-links"><a href="#today" data-tab="today">Today</a><a href="#feel" data-tab="feel">Feel &amp; Express</a><a href="#practices" data-tab="practices">Daily Practices</a></div></nav></header>
+<main id="main">
+<section class="section-view" id="view-today">
+<div class="intro"><span class="eyebrow">A little space for yourself</span><h1>My Today</h1><p>Check in with yourself, make room for what matters, and notice the small moments of your day.</p></div>
+<div class="date-row"><label for="day" style="margin:0">Your day</label><input id="day" type="date"></div>
+<div class="layout">
+<section class="panel"><h2>How am I feeling?</h2><p class="helper">There is no right answer. Start with a word, even if you are unsure.</p><div id="quick-emotions" class="chips"></div><label for="quick-note">What might be behind this feeling?</label><textarea id="quick-note" placeholder="Something happened, or I am not quite sure yet…"></textarea><div class="row"><button class="btn" id="save-checkin">Save check-in</button><a href="#feel" class="subtle">Explore more feelings →</a></div><div class="save-status" id="checkin-status" role="status"></div></section>
+<section class="panel"><h2>Plan my day</h2><p class="helper">Choose what matters today. A small step is enough.</p><form id="plan-form" class="plan-entry"><input type="text" id="plan-input" maxlength="240" required placeholder="One thing I would like to do…"><button class="btn" type="submit">Add</button></form><ul class="list" id="plan-list"></ul></section>
+<section class="panel"><h2>My gratitude</h2><p class="helper">What feels good, meaningful, or worth appreciating today?</p><form id="gratitude-form"><label for="gratitude-input">Today I am grateful for…</label><textarea id="gratitude-input" required placeholder="Even something very small…"></textarea><button class="btn" type="submit">Add gratitude</button></form><ul class="list" id="gratitude-list"></ul></section>
+<section class="panel"><h2>A moment to reflect</h2><div class="prompt" id="today-prompt"></div><label for="today-reflection">My reflection</label><textarea id="today-reflection" placeholder="What comes to mind?"></textarea><div class="row"><button class="btn" id="save-today-reflection">Save reflection</button><button class="btn light" id="new-today-prompt">Another prompt</button></div><div class="save-status" id="reflection-status" role="status"></div></section>
+<section class="panel full"><h2>My moments today</h2><p class="helper">A little joy, a challenge, something learned, or simply something you want to remember.</p><form id="moment-form"><div class="row"><label for="moment-kind" style="margin:0">Moment</label><select id="moment-kind" style="max-width:200px"><option>Joy</option><option>Challenge</option><option>Learning</option><option>Connection</option><option>Other</option></select></div><label for="moment-input">What happened?</label><textarea id="moment-input" required placeholder="One moment from today…"></textarea><button class="btn" type="submit">Save moment</button></form><ul class="list" id="moment-list"></ul></section>
+</div></section>
+<section class="section-view" id="view-feel" hidden>
+<div class="intro"><span class="eyebrow">Notice · Express · Release · Reflect</span><h1>Feel &amp; Express</h1><p>Explore the emotional spectrum in your own words. All feelings are welcome here.</p></div>
+<div class="layout">
+<section class="panel full"><h2>Explore the emotional spectrum</h2><p class="helper">Choose as many words as fit. Mixed feelings are normal.</p><div id="emotion-groups"></div><label for="emotion-body">Where do I notice this feeling in my body?</label><textarea id="emotion-body" placeholder="Tight shoulders, warm chest, butterflies… or nothing noticeable"></textarea><button class="btn" id="save-feelings">Save feelings</button><div class="save-status" id="feel-status" role="status"></div></section>
+<section class="panel"><h2>Express &amp; flush</h2><p class="helper">Write freely. This space is for getting thoughts out, not for perfect sentences.</p><label for="flush-input">What do I want to let out?</label><textarea id="flush-input" style="min-height:170px" placeholder="Right now I want to say…"></textarea><div class="row"><button class="btn" id="save-flush">Keep in journal</button><button class="btn light" id="release-flush">Release without saving</button></div><div class="save-status" id="flush-status" role="status"></div></section>
+<section class="panel"><h2>Journal prompt</h2><div class="prompt" id="feel-prompt"></div><label for="journal-input">Write from where you are</label><textarea id="journal-input" style="min-height:170px" placeholder="I notice…"></textarea><div class="row"><button class="btn" id="save-journal">Save journal entry</button><button class="btn light" id="new-feel-prompt">New prompt</button></div><div class="save-status" id="journal-status" role="status"></div></section>
+<section class="panel full"><h2>My reflections</h2><p class="helper">Your saved reflections, check-ins, journal entries, and released thoughts you chose to keep.</p><ul class="list" id="journal-list"></ul></section>
+</div></section>
+<section class="section-view" id="view-practices" hidden>
+<div class="intro"><span class="eyebrow">Small habits, practiced gently</span><h1>Daily Practices</h1><p>Your daily and personalized affirmations together, with room for more practices as BalanceWithIn grows.</p></div>
+<section class="panel"><h2>Affirmation practices</h2><div class="tool-grid">
+<a class="tool-link" href="affirmations.html#core"><strong>Core daily affirmations</strong><span>Listen to foundational affirmations and follow the original practice player.</span></a>
+<a class="tool-link" href="affirmations.html#journey"><strong>30-day practice</strong><span>Return to the day-by-day affirmation journey.</span></a>
+<a class="tool-link" href="affirmations.html#custom"><strong>Personalized affirmations</strong><span>Explore affirmations for specific needs and situations.</span></a>
+<a class="tool-link" href="custom-affirmations.html"><strong>Create your own affirmation</strong><span>Reflect on your situation, intention, and meaningful action.</span></a>
+</div></section></section>
+<p class="note">Private on this device: entries are saved in this browser's local storage, not in an online account. They may be lost if browser data is cleared, and do not sync across devices. Avoid recording sensitive information on a shared device.</p>
 </main>
-<footer class="footer">BalanceWithIn • Welcome</footer>
-</body>
-</html>
+<script>
+(function(){
+'use strict';
+const KEY='balancewithin-v1', old=localStorage.getItem(KEY);let store;try{store=old?JSON.parse(old):{}}catch(e){store={}}if(!store||typeof store!=='object')store={};
+const $=id=>document.getElementById(id), dateLocal=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const prompts=['What gave me energy today, and what drained it?','What feeling have I been trying not to notice?','What is one kind thing I can do for myself?','When did I feel most like myself today?','What am I carrying that I can put down for now?','What would make today feel meaningful?','What did I need today that I did not ask for?','What is one small moment I want to remember?','How did I respond when something felt difficult?','What am I learning about myself?'];
+let day=dateLocal(),quick='',selected=new Set();$('day').value=day;
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch(e){alert('Could not save in this browser. Check storage settings.');return false}};
+const record=()=>{if(!store[day])store[day]={};return store[day]};
+const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
+const message=(id,txt)=>$(id).textContent=txt;
+const categories={'Comfortable':['Calm','Joyful','Hopeful','Grateful','Proud','Loved','Content'],'Low energy':['Sad','Lonely','Tired','Numb','Discouraged','Disappointed'],'High energy':['Excited','Anxious','Angry','Overwhelmed','Restless','Frustrated'],'Uncertain':['Confused','Unsure','Curious','Vulnerable','Mixed','I do not know yet']};
+function choices(container,words,isQuick){const parent=$(container);parent.replaceChildren();words.forEach(w=>{const b=el('button',w,'chip');b.type='button';b.setAttribute('aria-pressed',isQuick?String(quick===w):String(selected.has(w)));b.onclick=()=>{if(isQuick){quick=quick===w?'':w;choices('quick-emotions',Object.values(categories).flat(),true)}else{selected.has(w)?selected.delete(w):selected.add(w);renderGroups()}};parent.appendChild(b)})}
+function renderGroups(){const outer=$('emotion-groups');outer.replaceChildren();Object.entries(categories).forEach(([name,words])=>{const h=el('h3',name);h.style.marginTop='15px';outer.appendChild(h);const div=el('div',undefined,'chips');words.forEach(w=>{const b=el('button',w,'chip');b.type='button';b.setAttribute('aria-pressed',String(selected.has(w)));b.onclick=()=>{selected.has(w)?selected.delete(w):selected.add(w);renderGroups()};div.appendChild(b)});outer.appendChild(div)})}
+function renderList(id,items,key){const ul=$(id);ul.replaceChildren();(items||[]).forEach((item,i)=>{let li=el('li');if(key==='plans'){let check=el('input');check.type='checkbox';check.checked=!!item.done;check.setAttribute('aria-label','Complete '+item.text);check.onchange=()=>{record().plans[i].done=check.checked;persist()};li.appendChild(check)}
+const txt=el('span',key==='plans'?item.text:key==='moments'?item.kind+': '+item.text:item.text);li.appendChild(txt);
+const del=el('button','×','icon-btn');del.type='button';del.setAttribute('aria-label','Delete entry');del.onclick=()=>{record()[key].splice(i,1);persist();refresh()};li.appendChild(del);ul.appendChild(li)})}
+function addForm(form,input,key,getItem){$(form).addEventListener('submit',e=>{e.preventDefault();let v=$(input).value.trim();if(!v)return;const r=record();if(!Array.isArray(r[key]))r[key]=[];r[key].push(getItem(v));if(persist()){$(input).value='';refresh()}})}
+addForm('plan-form','plan-input','plans',text=>({text,done:false}));
+addForm('gratitude-form','gratitude-input','gratitude',text=>({text}));
+addForm('moment-form','moment-input','moments',text=>({text,kind:$('moment-kind').value}));
+function journal(type,text,prompt){let r=record();if(!Array.isArray(r.journal))r.journal=[];r.journal.push({type,text,prompt:prompt||'',time:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})});return persist()}
+function promptFor(id,index){$(id).textContent=prompts[index%prompts.length]}
+function promptIndex(name){const r=record();let n=r[name];return Number.isInteger(n)?n:Math.floor((new Date(day+'T12:00:00').getTime()/86400000)%prompts.length+prompts.length)%prompts.length}
+function nextPrompt(name,id){record()[name]=promptIndex(name)+1;persist();promptFor(id,promptIndex(name))}
+$('new-today-prompt').onclick=()=>nextPrompt('todayPrompt','today-prompt');
+$('new-feel-prompt').onclick=()=>nextPrompt('feelPrompt','feel-prompt');
+$('save-checkin').onclick=()=>{if(!quick&&!$('quick-note').value.trim())return message('checkin-status','Choose a feeling or add a note first.');const r=record();r.checkin={feeling:quick,note:$('quick-note').value.trim()};persist();message('checkin-status','Check-in saved for today.')};
+$('save-today-reflection').onclick=()=>{const txt=$('today-reflection').value.trim();if(!txt)return message('reflection-status','Write a little something first.');record().reflection={text:txt,prompt:$('today-prompt').textContent};persist();message('reflection-status','Reflection saved.')};
+$('save-feelings').onclick=()=>{if(!selected.size&&!$('emotion-body').value.trim())return message('feel-status','Choose a feeling or describe what you notice.');record().feelings={words:[...selected],body:$('emotion-body').value.trim()};persist();message('feel-status','Feelings saved.')};
+$('save-flush').onclick=()=>{const v=$('flush-input').value.trim();if(!v)return message('flush-status','Write what you would like to express.');if(journal('Express & flush',v,'')){$('flush-input').value='';message('flush-status','Saved in your reflections.');refresh()}};
+$('release-flush').onclick=()=>{if(!$('flush-input').value.trim())return; if(confirm('Release these words without saving them?')){$('flush-input').value='';message('flush-status','Released. Nothing was saved.')}};
+$('save-journal').onclick=()=>{const v=$('journal-input').value.trim();if(!v)return message('journal-status','Write a little something first.');if(journal('Journal',v,$('feel-prompt').textContent)){$('journal-input').value='';message('journal-status','Journal entry saved.');refresh()}};
+function refresh(){const r=record();quick=r.checkin?.feeling||'';selected=new Set(r.feelings?.words||[]);choices('quick-emotions',Object.values(categories).flat(),true);renderGroups();$('quick-note').value=r.checkin?.note||'';$('today-reflection').value=r.reflection?.text||'';$('emotion-body').value=r.feelings?.body||'';promptFor('today-prompt',promptIndex('todayPrompt'));promptFor('feel-prompt',promptIndex('feelPrompt'));renderList('plan-list',r.plans,'plans');renderList('gratitude-list',r.gratitude,'gratitude');renderList('moment-list',r.moments,'moments');
+const ul=$('journal-list');ul.replaceChildren();let all=(r.journal||[]).map((j,i)=>({text:j.type+(j.prompt?' · '+j.prompt:'')+'\n'+j.text,idx:i}));if(r.reflection?.text)all.unshift({text:'Today’s reflection · '+r.reflection.prompt+'\n'+r.reflection.text});if(r.checkin)all.unshift({text:'Check-in · '+(r.checkin.feeling||'')+' '+(r.checkin.note||'')});if(r.feelings)all.unshift({text:'Feelings · '+r.feelings.words.join(', ')+(r.feelings.body?' · '+r.feelings.body:'')});all.forEach(a=>{const li=el('li');li.appendChild(el('span',a.text));if(a.idx!==undefined){const b=el('button','×','icon-btn');b.setAttribute('aria-label','Delete journal entry');b.onclick=()=>{record().journal.splice(a.idx,1);persist();refresh()};li.appendChild(b)}ul.appendChild(li)})}
+$('day').onchange=e=>{day=e.target.value||dateLocal();['checkin-status','reflection-status','feel-status','flush-status','journal-status'].forEach(x=>message(x,''));refresh()};
+function route(){let tab=(location.hash||'#today').slice(1);if(['today','feel','practices'].indexOf(tab)<0)tab='today';['today','feel','practices'].forEach(t=>{$('view-'+t).hidden=t!==tab;let a=document.querySelector('[data-tab="'+t+'"]');a.classList.toggle('current',t===tab);t===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});document.title=(tab==='today'?'Today':tab==='feel'?'Feel & Express':'Daily Practices')+' | BalanceWithIn';window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);refresh();route();
+})();
+</script></body></html>
