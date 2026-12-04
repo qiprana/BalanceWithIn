@@ -256,7 +256,7 @@ function renderGroups(){
  renderPath()
 }
 function renderPath(){
- const names=sortedSelected(),root=$('emotion-track');root.replaceChildren(),quarters={};
+ const names=sortedSelected(),root=$('emotion-track'),quarters={};root.replaceChildren();
  ['red','yellow','blue','green'].forEach(zone=>{
   const section=el('section',undefined,'mood-quadrant mood-quadrant--'+zone);
   section.appendChild(el('h4',ZONES[zone].title,'quadrant-title'));
