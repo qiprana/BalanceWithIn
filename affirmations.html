@@ -436,10 +436,26 @@ body .site-nav .brand{margin-right:auto;border:0}
 #affirmationTabs.mode-switch>button{width:100%;min-width:0;white-space:normal;text-align:center;line-height:1.35;padding:13px 6px 11px}
 @media(max-width:900px){#affirmationTabs.mode-switch{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}}
 @media(max-width:450px){#affirmationTabs.mode-switch>button{font-size:.9rem;padding:11px 4px 9px}}
-</style><link rel="stylesheet" href="personalized-affirmations-library.css?v=20261202a"></head><body>
+</style><link rel="stylesheet" href="personalized-affirmations-library.css?v=20261202a"><style id="balancewithin-content-first">
+/* Put affirmation text and cards first; retain playback controls elsewhere. */
+#customSection .custom-practice{display:none!important}
+#customSection .grid-2{margin-top:12px}
+#customSection .section{padding-top:10px}
+#journeySection .day-content{display:flex;flex-direction:column;align-items:stretch}
+#journeySection .day-content>.day-header{order:0}
+#journeySection .day-content>.affirmation-words{order:1}
+#journeySection .day-content>.day-bottom{order:2}
+#journeySection .day-content>.journey-original-player{order:3;margin-top:24px}
+#journeySection .day-content>.journey-legacy-player{order:4}
+#journeySection .day-content>.document-om{order:-1}
+#journeySection .journey-player-help{display:none}
+#affirmationTabs{scroll-margin-top:72px}
+@media(max-width:800px){#journeySection .day-content>.journey-original-player{margin-top:18px}}
+</style></head><body>
 <nav class="site-nav" aria-label="Main navigation">
 <a class="brand" href="index.html#today"><span class="brand-mark" aria-hidden="true">❀</span><span><strong>BalanceWithIn</strong><small>Establishing Deeper Connection</small></span></a>
 <a href="index.html#today">Today</a>
+<a href="dinacharya.html">Dinacharya</a>
 <a href="index.html#moments">My Moments</a>
 <a href="index.html#feel">Feel &amp; Express</a>
 <a href="index.html#affirmations" class="active" aria-current="page">Affirmations</a>
