@@ -43,6 +43,62 @@ textarea{resize:vertical;min-height:92px}.row{display:flex;gap:10px;align-items:
 .feeling-path{padding:20px;background:#fffdf9;border:1px solid #ded2d1;border-radius:18px;margin:16px 0 20px}.feeling-path-head{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}.feeling-path-head h3{margin:5px 0 12px;color:#5a4356;font-size:1.35rem;font-weight:500;font-style:italic}.feeling-path-head p{font-size:.82rem;color:#8b7885;max-width:330px;margin:0}.spectrum-labels{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:.85rem;color:#726170;gap:9px;margin:14px 0 8px}.spectrum-labels span:nth-child(2){text-align:center}.spectrum-labels span:last-child{text-align:right}.spectrum-guide{height:9px;border-radius:12px;background:linear-gradient(90deg,#c1d9e0 0%,#e2d1e6 50%,#e5c4a6 100%);margin:0 0 11px}.emotion-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.track-column{background:#fbf8f7;border:1px solid #f0e5e2;border-radius:12px;min-height:58px;padding:8px;display:flex;gap:6px;flex-wrap:wrap;align-content:start}.track-column-label{display:none}.track-feeling{padding:7px 11px;border:1px solid #cab9c6;background:white;border-radius:999px;font-size:.85rem;color:#654c61;min-height:34px}.track-feeling[aria-pressed=true]{border-color:#644663;background:#6e526d;color:#fff}.emotion-explorer{margin-top:15px;background:#faf4f8;border-radius:12px;padding:14px}.emotion-explorer[hidden]{display:none}.emotion-focus-row{display:flex;justify-content:space-between;gap:10px;align-items:center}.focus-eyebrow{display:block;font-size:.72rem;color:#947c8d}.emotion-focus-row strong{font-size:1.2rem;color:#594058}.emotion-focus-actions{display:flex;gap:6px;flex-wrap:wrap}.emotion-focus-actions .btn{font-size:.84rem;padding:8px 12px}.emotion-focus-actions .btn:disabled{opacity:.45;cursor:not-allowed}.emotion-explorer>label{font-size:.91rem;margin:13px 0 5px}.emotion-explorer input[type=range]{width:100%;accent-color:#76536d}.spectrum-range-labels{display:flex;justify-content:space-between;gap:8px;color:#877587;font-size:.76rem}.spectrum-range-labels span:nth-child(2){font-weight:700}.spectrum-help{margin:14px 0 0;font-size:.87rem;color:#7f6a79}
 @media(max-width:880px){#emotion-groups{grid-template-columns:1fr;gap:10px}.emotion-card{padding:14px}.add-emotion-fields{grid-template-columns:1fr 1fr}.add-emotion-fields .btn{grid-column:1/-1}.feeling-path-head{display:block}.feeling-path-head p{max-width:none}}@media(max-width:570px){.section-heading{padding:16px}.emotion-track{gap:4px}.track-column{padding:5px}.track-feeling{padding:6px;font-size:.75rem}.emotion-focus-row{display:block}.emotion-focus-actions{margin-top:10px}.add-emotion-fields{grid-template-columns:1fr}.add-emotion-fields .btn{grid-column:auto}.spectrum-labels{font-size:.71rem}.spectrum-range-labels{font-size:.64rem}}
 .previous-gratitude{margin-top:25px;padding:15px;border:1px solid #e7daca;border-radius:14px;background:#fbf7f1}.previous-gratitude summary{cursor:pointer;font-weight:600;color:#786076}.previous-gratitude .helper{margin:10px 0}
+
+/* Two-dimensional emotional-awareness map: energy vertically, pleasantness horizontally. */
+#emotion-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:10px 0 20px}
+#emotion-groups .emotion-card{min-width:0;border:1px solid #e6ddd8;border-radius:16px;padding:17px 18px;background:#fcf9f6}
+#emotion-groups [data-mood=red]{background:#fbede9;border-color:#edcfc7}
+#emotion-groups [data-mood=yellow]{background:#fff7e4;border-color:#e9dcb1}
+#emotion-groups [data-mood=blue]{background:#ecf2f9;border-color:#cbdde9}
+#emotion-groups [data-mood=green]{background:#eef7ee;border-color:#d0e4d0}
+#emotion-groups [data-mood=unsure]{grid-column:1/-1;background:#f8f4fa;border-color:#e4d8e9}
+#emotion-groups .emotion-heading h3{font:italic 600 1.23rem/1.25 Georgia,serif;margin:0 0 5px;color:#5b4757}
+#emotion-groups .emotion-heading{margin-bottom:12px}
+#emotion-groups .emotion-description{color:#826f7a}
+#emotion-groups .emotion-choice{min-height:38px;border:1px solid #d5c4cf;background:#fffcfa;border-radius:100px;color:#624a5c;font-size:.9rem;padding:8px 12px}
+#emotion-groups .emotion-choice[aria-pressed=true]{border-color:#6e526d;background:#6e526d;color:#fff}
+#emotion-groups .emotion-choice:focus-visible,#emotion-track button:focus-visible{outline:2px solid #af8554;outline-offset:3px}
+.add-emotion-form{margin:15px 0 23px}
+.add-emotion-form h3{font-size:1.12rem;margin:0 0 5px;color:#5d4256}
+.add-emotion-form .add-emotion-fields{grid-template-columns:minmax(160px,1fr) minmax(200px,1fr) auto}
+.add-emotion-form select{background:#fffdfb;color:#604a59}
+.feeling-path{background:#fffdf9}
+.feeling-path-head{margin:0 0 14px}
+.two-axis-guide{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#746473;font-size:.89rem;margin:11px 0 18px}
+.mood-map-outer{max-width:840px;margin:0 auto}
+.mood-map-top-label,.mood-map-bottom-label{text-align:center;color:#775f70;font:600 .83rem Georgia,serif;margin:8px 0}
+.mood-map-x-labels{display:flex;align-items:center;justify-content:space-between;color:#775f70;font:600 .83rem Georgia,serif;margin-top:10px}
+#emotion-track.mood-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mood-quadrant{border:1px solid #e3d7d6;border-radius:14px;padding:16px;min-height:124px}
+.mood-quadrant--red{background:linear-gradient(135deg,#fae8e4,#fdf3f0);border-color:#ebc7be}
+.mood-quadrant--yellow{background:linear-gradient(135deg,#fff4d8,#fff9ed);border-color:#e5d7a9}
+.mood-quadrant--blue{background:linear-gradient(135deg,#e8f0f8,#f5f8fb);border-color:#c8dce8}
+.mood-quadrant--green{background:linear-gradient(135deg,#eaf5e9,#f6faf4);border-color:#cddfc9}
+.mood-quadrant .quadrant-title{font:600 .88rem/1.25 Georgia,serif;margin:0 0 14px;color:#574b58}
+.mood-quadrant .quadrant-choices{display:flex;gap:6px;flex-wrap:wrap}
+.mood-quadrant .quadrant-choices:empty::after{content:"No selected feelings here";color:#8d7d87;font-size:.79rem;font-style:italic}
+#emotion-track .track-feeling,#emotion-uncertain-track .track-feeling{padding:7px 10px;font-size:.85rem;min-height:36px;background:#fffdfa;border:1px solid #cdb8c6;color:#60495c;border-radius:100px}
+#emotion-track .track-feeling[aria-pressed=true],#emotion-uncertain-track .track-feeling[aria-pressed=true]{background:#73526c;border-color:#73526c;color:white}
+#emotion-uncertain-track[hidden],#emotion-explorer[hidden]{display:none}
+#emotion-uncertain-track{padding:13px 16px;margin:14px 0;background:#f8f3fa;border:1px solid #e5d9e9;border-radius:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#emotion-uncertain-track .quadrant-title{flex:1 0 100%;color:#6c586e;font-size:.92rem;margin:0 0 4px}
+.emotion-sliders{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:11px 0 0}
+.emotion-sliders label{margin:0;color:#6f5969;font-size:.87rem;line-height:1.4}
+.emotion-sliders input[type=range]{display:block;width:100%;accent-color:#795770;margin:10px 0 6px}
+.axis-ends{display:flex;gap:5px;justify-content:space-between;color:#887889;font-size:.76rem}
+.axis-ends strong{color:#635167;font-size:.76rem;text-align:center}
+.emotion-reference{font-size:.78rem;color:#97858d;line-height:1.45;margin:14px 0 0}.emotion-reference a{text-decoration:underline}
+.saved-feelings-list{list-style:none;padding:0;margin:15px 0 22px;display:grid;gap:12px}
+.saved-feeling-entry{padding:16px 18px;border:1px solid #e6d9d8;border-radius:14px;background:#fffaf7;overflow-wrap:anywhere}
+.saved-feeling-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.91rem;color:#6b5565}
+.saved-feeling-delete{border:1px solid #e0cdd6;border-radius:100px;padding:5px 12px;background:#fff;color:#795a6f;font-size:.82rem;cursor:pointer}
+.saved-feeling-words{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 5px}
+.saved-feeling-word{border:1px solid #d7c2d1;border-radius:100px;background:#f2e9ef;color:#664b5e;font-size:.88rem;padding:6px 12px}
+.saved-feeling-blank{color:#8d7c88;font-style:italic}
+.saved-feeling-note{margin:10px 0 0;white-space:pre-wrap;font-size:.91rem;color:#705c69}
+.saved-feeling-empty{padding:14px 16px;color:#8a7884;border:1px dashed #d8cbd1;border-radius:13px;background:#fffdfb}
+@media(max-width:730px){#emotion-groups{grid-template-columns:1fr}#emotion-groups [data-mood=unsure]{grid-column:auto}.emotion-sliders{grid-template-columns:1fr}.two-axis-guide{display:block}.two-axis-guide span{display:block;margin:0 0 6px}.add-emotion-form .add-emotion-fields{grid-template-columns:1fr}}
+@media(max-width:490px){.mood-quadrant{padding:11px;min-height:122px}.mood-quadrant .quadrant-title{font-size:.76rem}.mood-map-x-labels{font-size:.73rem}.mood-quadrant .quadrant-choices{gap:5px}#emotion-track .track-feeling{font-size:.77rem;padding:5px 8px}.feeling-path{padding:12px}}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><nav class="nav" aria-label="Main navigation"><a class="brand" href="#today"><span class="symbol" aria-hidden="true">❀</span><span><strong>BalanceWithIn</strong><small>Establishing Deeper Connection</small></span></a><div class="nav-links"><a href="#today" data-tab="today">My Space</a><a href="dinacharya.html">Dinacharya</a><a href="#affirmations" data-tab="affirmations">Affirmations</a></div></nav></header>
@@ -171,7 +227,7 @@ const clampAxis=v=>Math.max(0,Math.min(100,Number(v)));
 function allEmotions(){
  const result=new Map();
  Object.entries(ZONES).forEach(([zone,g])=>g.words.forEach(name=>result.set(name,{zone,energy:g.energy,pleasantness:g.pleasantness})));
- customFeelings.forEach(c=>{const zone=ZONES[c.zone]?c.zone:'unsure',g=ZONES[zone];result.set(c.name,{zone,energy:g.energy,pleasantness:g.pleasantness})});
+ customFeelings.forEach(c=>{if(result.has(c.name))return;const zone=ZONES[c.zone]?c.zone:'unsure',g=ZONES[zone];result.set(c.name,{zone,energy:g.energy,pleasantness:g.pleasantness})});
  selected.forEach(name=>{if(!result.has(name))result.set(name,{zone:'unsure',energy:null,pleasantness:null})});
  return result
 }
