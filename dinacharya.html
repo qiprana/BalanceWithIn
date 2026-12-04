@@ -16,7 +16,7 @@ main{max-width:1160px;margin:auto;padding:24px 18px 80px}.intro{margin:0 0 23px;
 <script>
 (function(){
 'use strict';
-const KEY='balancewithin-dinacharya-v1',OLD='balancewithin-v1',MOMENTS='balancewithin-moments-practices-v1',IMPORT='balancewithin-dinacharya-moments-imported-v1';
+const KEY='balancewithin-dinacharya-v1',OLD='balancewithin-v1',MOMENTS='balancewithin-moments-practices-v1',IMPORT='balancewithin-dinacharya-moments-imported-v1',PLAN_IMPORT='balancewithin-dinacharya-plans-imported-v1';
 const groups=[
 {id:'morning',title:'Morning',hint:'Awakening and setting intention',suggest:['Wake gently','Drink water','Movement or yoga','Meditation','Morning affirmations']},
 {id:'midday',title:'Midday',hint:'Focus and nourishment',suggest:['Pause and breathe','Mindful meal','Walk outdoors','Eye rest']},
@@ -36,9 +36,9 @@ const duration=x=>Math.max(1,Math.min(180,Number(x?.minutes)||5));
 const sectionFor=p=>{let w=(p.when||'').toLowerCase();return w.includes('morning')?'morning':w.includes('midday')?'midday':w.includes('evening')?'evening':w.includes('night')?'night':'midday'};
 function importLegacy(){
   const old=read(OLD),moments=read(MOMENTS);
-  Object.keys(old||{}).forEach(date=>{const src=old[date]?.plans;if(!Array.isArray(src)||!src.length)return;if(!Array.isArray(data[date]))data[date]=[];src.forEach(p=>{if(!data[date].some(x=>x.name===p.text&&x.legacyPlan===true))data[date].push({id:uid(),section:'midday',name:p.text,minutes:5,time:'',done:!!p.done,legacyPlan:true})})});
+  if(localStorage.getItem(PLAN_IMPORT)!=='yes')Object.keys(old||{}).forEach(date=>{const src=old[date]?.plans;if(!Array.isArray(src)||!src.length)return;if(!Array.isArray(data[date]))data[date]=[];src.forEach(p=>{if(!data[date].some(x=>x.name===p.text&&x.legacyPlan===true))data[date].push({id:uid(),section:'midday',name:p.text,minutes:5,time:'',done:!!p.done,legacyPlan:true})})});
   let marker=false;try{marker=localStorage.getItem(IMPORT)==='yes'}catch(e){}
-  if(!marker){Object.entries(moments||{}).forEach(([date,src])=>{if(!Array.isArray(src))return;if(!Array.isArray(data[date]))data[date]=[];src.forEach(p=>{if(!p?.name)return;const normalizedName=p.name.trim().toLowerCase();if(data[date].some(x=>x.name.trim().toLowerCase()===normalizedName))return;data[date].push({id:uid(),section:sectionFor(p),name:p.name,minutes:duration(p),time:'',done:!!p.done,waterCount:0,fromMoments:true})})});if(save())try{localStorage.setItem(IMPORT,'yes')}catch(e){}}else save();
+  if(!marker){Object.entries(moments||{}).forEach(([date,src])=>{if(!Array.isArray(src))return;if(!Array.isArray(data[date]))data[date]=[];src.forEach(p=>{if(!p?.name)return;const normalizedName=p.name.trim().toLowerCase();if(data[date].some(x=>x.name.trim().toLowerCase()===normalizedName))return;data[date].push({id:uid(),section:sectionFor(p),name:p.name,minutes:duration(p),time:'',done:!!p.done,waterCount:0,fromMoments:true})})});if(save())try{localStorage.setItem(IMPORT,'yes');localStorage.setItem(PLAN_IMPORT,'yes')}catch(e){}}else{if(save())try{localStorage.setItem(PLAN_IMPORT,'yes')}catch(e){}}
 }
 importLegacy();
 function add(section,name,minutes=5,time=''){if(!name.trim())return;items().push({id:uid(),section,name:name.trim(),minutes:duration({minutes}),time,done:false,waterCount:0});save();render()}
