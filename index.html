@@ -282,17 +282,29 @@ function nextPrompt(name,id){record()[name]=promptIndex(name)+1;persist();prompt
 $('new-today-prompt').onclick=()=>nextPrompt('todayPrompt','today-prompt');
 $('new-feel-prompt').onclick=()=>nextPrompt('feelPrompt','feel-prompt');
 $('save-today-reflection').onclick=()=>{const txt=$('today-reflection').value.trim();if(!txt)return message('reflection-status','Write a little something first.');record().reflection={text:txt,prompt:$('today-prompt').textContent};persist();message('reflection-status','Reflection saved.')};
-$('save-feelings').onclick=()=>{if(!selected.size&&!$('emotion-body').value.trim()&&!$('emotion-context').value.trim()&&!$('emotion-support').value.trim())return message('feel-status','Choose a feeling or add a note first.');record().feelings={words:[...selected],body:$('emotion-body').value.trim(),note:$('emotion-context').value.trim(),support:$('emotion-support').value.trim(),energy:{...energyPositions}};if(persist())message('feel-status','Your feelings and notes have been saved for this day.');};
+$('save-feelings').onclick=()=>{
+ if(!selected.size&&!$('emotion-body').value.trim()&&!$('emotion-context').value.trim()&&!$('emotion-support').value.trim())return message('feel-status','Choose a feeling or write a note first.');
+ const r=record();
+ if(!Array.isArray(r.feelingHistory)){r.feelingHistory=r.feelings?[{...r.feelings,createdAt:null,legacy:true}]:[]}
+ const pos={};selected.forEach(word=>{const p=positionFor(word);if(p)pos[word]=p});
+ const entry={words:[...selected],positions:pos,energy:{...energyPositions},body:$('emotion-body').value.trim(),note:$('emotion-context').value.trim(),support:$('emotion-support').value.trim(),createdAt:new Date().toISOString()};
+ r.feelingHistory.push(entry);r.feelings={...entry};
+ if(persist()){
+  renderSavedFeelings();
+  message('feel-status','Saved '+entry.words.length+' selected feeling'+(entry.words.length===1?'':'s')+' and your notes below. '+r.feelingHistory.length+' check-in'+(r.feelingHistory.length===1?'':'s')+' saved for this date.');
+ }
+};
 $('save-flush').onclick=()=>{const v=$('flush-input').value.trim();if(!v)return message('flush-status','Write what you would like to express.');if(journal('Express & flush',v,'')){$('flush-input').value='';message('flush-status','Saved in your reflections.');refresh()}};
 $('release-flush').onclick=()=>{if(!$('flush-input').value.trim())return; if(confirm('Release these words without saving them?')){$('flush-input').value='';message('flush-status','Released. Nothing was saved.')}};
 $('save-journal').onclick=()=>{const v=$('journal-input').value.trim();if(!v)return message('journal-status','Write a little something first.');if(journal('Journal',v,'')){$('journal-input').value='';message('journal-status','Journal entry saved.');refresh()}};
 function refresh(){const r=record();selected=new Set(r.feelings?.words||[]);
 if(r.checkin?.feeling&&!Array.isArray(r.feelings?.words))selected.add(r.checkin.feeling);
 energyPositions=(r.feelings?.energy&&typeof r.feelings.energy==='object')?{...r.feelings.energy}:{};
+axisPositions=(r.feelings?.positions&&typeof r.feelings.positions==='object')?{...r.feelings.positions}:{};
 focusedFeeling=null;renderGroups();$('today-reflection').value=r.reflection?.text||'';$('emotion-body').value=r.feelings?.body||'';
 $('emotion-context').value=r.feelings?.note||r.checkin?.note||'';$('emotion-support').value=r.feelings?.support||'';
-promptFor('today-prompt',promptIndex('todayPrompt'));promptFor('feel-prompt',promptIndex('feelPrompt'));renderList('plan-list',r.plans,'plans');renderList('gratitude-list',r.gratitude,'gratitude');$('previous-gratitude').hidden=!Array.isArray(r.gratitude)||r.gratitude.length===0;renderList('goals-list',r.goals,'goals');renderList('moment-list',r.moments,'moments');
-const ul=$('journal-list');ul.replaceChildren();let all=(r.journal||[]).map((j,i)=>({text:j.type+(j.prompt?' · '+j.prompt:'')+'\n'+j.text,idx:i}));if(r.reflection?.text)all.unshift({text:'Today’s reflection · '+r.reflection.prompt+'\n'+r.reflection.text});if(r.checkin)all.unshift({text:'Check-in · '+(r.checkin.feeling||'')+' '+(r.checkin.note||'')});if(r.feelings)all.unshift({text:'Feelings · '+r.feelings.words.join(', ')+(r.feelings.body?' · '+r.feelings.body:'')});all.forEach(a=>{const li=el('li');li.appendChild(el('span',a.text));if(a.idx!==undefined){const b=el('button','×','icon-btn');b.setAttribute('aria-label','Delete journal entry');b.onclick=()=>{record().journal.splice(a.idx,1);persist();refresh()};li.appendChild(b)}ul.appendChild(li)})}
+promptFor('today-prompt',promptIndex('todayPrompt'));promptFor('feel-prompt',promptIndex('feelPrompt'));renderList('plan-list',r.plans,'plans');renderList('gratitude-list',r.gratitude,'gratitude');$('previous-gratitude').hidden=!Array.isArray(r.gratitude)||r.gratitude.length===0;renderList('goals-list',r.goals,'goals');renderList('moment-list',r.moments,'moments');renderSavedFeelings();
+const ul=$('journal-list');ul.replaceChildren();let all=(r.journal||[]).map((j,i)=>({text:j.type+(j.prompt?' · '+j.prompt:'')+'\n'+j.text,idx:i}));if(r.reflection?.text)all.unshift({text:'Today’s reflection · '+r.reflection.prompt+'\n'+r.reflection.text});if(r.checkin)all.unshift({text:'Check-in · '+(r.checkin.feeling||'')+' '+(r.checkin.note||'')});all.forEach(a=>{const li=el('li');li.appendChild(el('span',a.text));if(a.idx!==undefined){const b=el('button','×','icon-btn');b.setAttribute('aria-label','Delete journal entry');b.onclick=()=>{record().journal.splice(a.idx,1);persist();refresh()};li.appendChild(b)}ul.appendChild(li)})}
 $('day').onchange=e=>{day=e.target.value||dateLocal();['reflection-status','feel-status','flush-status','journal-status'].forEach(x=>message(x,''));refresh()};
 function route(){let tab=(location.hash||'#today').slice(1);if(tab==='practices')tab='affirmations';if(tab==='moments')location.replace('dinacharya.html');if(tab==='feel'){tab='today';try{sessionStorage.setItem('balancewithin-today-tab','feel')}catch(e){}}if(['today','affirmations'].indexOf(tab)<0)tab='today';['today','affirmations'].forEach(t=>{$('view-'+t).hidden=t!==tab;let a=document.querySelector('[data-tab="'+t+'"]');a.classList.toggle('current',t===tab);t===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});document.title=(tab==='today'?'My Space':'Affirmations')+' | BalanceWithIn';window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);refresh();route();
