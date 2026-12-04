@@ -152,63 +152,122 @@ textarea{resize:vertical;min-height:92px}.row{display:flex;gap:10px;align-items:
 const KEY='balancewithin-v1', old=localStorage.getItem(KEY);let store;try{store=old?JSON.parse(old):{}}catch(e){store={}}if(!store||typeof store!=='object')store={};
 const $=id=>document.getElementById(id), dateLocal=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const prompts=['What gave me energy today, and what drained it?','What feeling have I been trying not to notice?','What is one kind thing I can do for myself?','When did I feel most like myself today?','What am I carrying that I can put down for now?','What would make today feel meaningful?','What did I need today that I did not ask for?','What is one small moment I want to remember?','How did I respond when something felt difficult?','What am I learning about myself?'];
-let day=dateLocal(),selected=new Set(),focusedFeeling=null,energyPositions={},customFeelings=[];$('day').value=day;
+let day=dateLocal(),selected=new Set(),focusedFeeling=null,energyPositions={},axisPositions={},customFeelings=[];$('day').value=day;
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch(e){alert('Could not save in this browser. Check storage settings.');return false}};
 const record=()=>{if(!store[day])store[day]={};return store[day]};
 const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
 const message=(id,txt)=>$(id).textContent=txt;
-const categories={
- 'Low energy':['Tired','Sad','Lonely','Numb','Discouraged','Disappointed','Calm','Content'],
- 'In-between / uncertain':['Unsure','Confused','Mixed','Vulnerable','Curious','I do not know yet','Grateful','Loved'],
- 'High energy':['Restless','Anxious','Frustrated','Angry','Overwhelmed','Excited','Joyful','Hopeful','Proud']};
+
+const ZONES={
+ red:{title:'High energy · Less pleasant',desc:'Activated, uneasy or intense',energy:84,pleasantness:17,words:['Anxious','Angry','Frustrated','Overwhelmed','Restless','Disturbed','Worried','Stressed','Irritated']},
+ yellow:{title:'High energy · More pleasant',desc:'Energized and uplifted',energy:82,pleasantness:84,words:['Joyful','Excited','Hopeful','Proud','Curious','Inspired','Enthusiastic','Playful']},
+ blue:{title:'Low energy · Less pleasant',desc:'Heavy or drained',energy:17,pleasantness:20,words:['Tired','Sad','Lonely','Numb','Discouraged','Disappointed','Drained','Bored']},
+ green:{title:'Low energy · More pleasant',desc:'Peaceful and at ease',energy:20,pleasantness:84,words:['Calm','Content','Grateful','Loved','Peaceful','Relaxed','Relieved','Safe']},
+ unsure:{title:'Still exploring',desc:'Uncertain, mixed, or hard to name',energy:null,pleasantness:null,words:['Unsure','Confused','Mixed','Vulnerable','I do not know yet']}
+};
 const CUSTOM_KEY='balancewithin-custom-feelings-v1';
-try{const saved=JSON.parse(localStorage.getItem(CUSTOM_KEY)||'[]');if(Array.isArray(saved))customFeelings=saved.filter(x=>x&&typeof x.name==='string'&&x.name.trim()&&Number.isFinite(Number(x.energy))).slice(0,80)}catch(e){}
-function allEmotions(){const m=new Map();Object.entries(categories).forEach(([k,v])=>v.forEach(name=>m.set(name,k)));customFeelings.forEach(x=>m.set(x.name,x.energy<=33?'Low energy':x.energy>=67?'High energy':'In-between / uncertain'));return m}
-function energyFor(name){if(Number.isFinite(Number(energyPositions[name])))return Math.max(0,Math.min(100,Number(energyPositions[name])));const c=allEmotions().get(name);return c==='Low energy'?17:c==='High energy'?83:50}
-function sortedSelected(){return [...selected].sort((a,b)=>energyFor(a)-energyFor(b)||a.localeCompare(b))}
+try{const v=JSON.parse(localStorage.getItem(CUSTOM_KEY)||'[]');if(Array.isArray(v))customFeelings=v.filter(x=>x&&typeof x.name==='string'&&x.name.trim()).slice(0,80)}catch(e){}
+const clampAxis=v=>Math.max(0,Math.min(100,Number(v)));
+function allEmotions(){
+ const result=new Map();
+ Object.entries(ZONES).forEach(([zone,g])=>g.words.forEach(name=>result.set(name,{zone,energy:g.energy,pleasantness:g.pleasantness})));
+ customFeelings.forEach(c=>{const zone=ZONES[c.zone]?c.zone:'unsure',g=ZONES[zone];result.set(c.name,{zone,energy:g.energy,pleasantness:g.pleasantness})});
+ selected.forEach(name=>{if(!result.has(name))result.set(name,{zone:'unsure',energy:null,pleasantness:null})});
+ return result
+}
+function positionFor(name){
+ const pos=axisPositions[name];
+ if(pos&&typeof pos==='object'&&Number.isFinite(Number(pos.energy))&&Number.isFinite(Number(pos.pleasantness)))return {energy:clampAxis(pos.energy),pleasantness:clampAxis(pos.pleasantness)};
+ const base=allEmotions().get(name);
+ if(base&&base.energy!==null&&base.pleasantness!==null)return {energy:Number.isFinite(Number(energyPositions[name]))?clampAxis(energyPositions[name]):base.energy,pleasantness:base.pleasantness};
+ return null
+}
+function quadrantOf(pos){if(!pos)return 'unsure';return pos.energy>=50?(pos.pleasantness>=50?'yellow':'red'):(pos.pleasantness>=50?'green':'blue')}
+function sortedSelected(){const order=['red','yellow','blue','green','unsure'];return [...selected].sort((a,b)=>order.indexOf(quadrantOf(positionFor(a)))-order.indexOf(quadrantOf(positionFor(b)))||a.localeCompare(b))}
 function chooseFeeling(name){if(selected.has(name)){selected.delete(name);if(focusedFeeling===name)focusedFeeling=null}else{selected.add(name);focusedFeeling=name}renderGroups()}
 function renderGroups(){
- const root=$('emotion-groups');root.replaceChildren();
- const groups=[['Low energy','Quiet, heavy or restful feelings'],['In-between / uncertain','Mixed, hard-to-name, or somewhere between'],['High energy','Strong, energized or activated feelings']];
- const emotions=allEmotions();
- groups.forEach(([name,desc],i)=>{
-  const card=el('section',undefined,'emotion-card');card.dataset.mood=i===0?'low':i===1?'middle':'high';
-  const head=el('div',undefined,'emotion-heading');const info=el('div');info.appendChild(el('h3',name));info.appendChild(el('p',desc,'emotion-description'));head.appendChild(info);
-  head.appendChild(el('span',String([...emotions].filter(([w,g])=>g===name&&selected.has(w)).length)+' selected','emotion-count'));card.appendChild(head);
+ const root=$('emotion-groups');root.replaceChildren();const all=allEmotions();
+ Object.entries(ZONES).forEach(([zone,g])=>{
+  const card=el('section',undefined,'emotion-card');card.dataset.mood=zone;
+  const head=el('div',undefined,'emotion-heading'),info=el('div');
+  info.appendChild(el('h3',g.title));info.appendChild(el('p',g.desc,'emotion-description'));head.appendChild(info);
+  const words=[...all].filter(([,m])=>m.zone===zone).map(([name])=>name);
+  head.appendChild(el('span',words.filter(w=>selected.has(w)).length+' selected','emotion-count'));card.appendChild(head);
   const chips=el('div',undefined,'emotion-chips');
-  [...emotions].filter(([w,g])=>g===name).forEach(([word])=>{const button=el('button',word,'emotion-choice');button.type='button';button.setAttribute('aria-pressed',String(selected.has(word)));button.onclick=()=>chooseFeeling(word);chips.appendChild(button)});
+  words.forEach(name=>{const button=el('button',name,'emotion-choice');button.type='button';button.setAttribute('aria-pressed',String(selected.has(name)));button.onclick=()=>chooseFeeling(name);chips.appendChild(button)});
   card.appendChild(chips);root.appendChild(card)
  });
  renderPath()
 }
 function renderPath(){
- const list=sortedSelected(), track=$('emotion-track');track.replaceChildren();
- const columnNames=['Low energy','In-between / uncertain','High energy'];
- const columns=columnNames.map((name,i)=>{const col=el('div',undefined,'track-column');col.appendChild(el('div',name,'track-column-label'));track.appendChild(col);return col});
- list.forEach(word=>{const value=energyFor(word),idx=value<=33?0:value>=67?2:1;const pill=el('button',word,'track-feeling');pill.type='button';pill.setAttribute('aria-pressed',String(focusedFeeling===word));pill.onclick=()=>{focusedFeeling=word;renderPath()};columns[idx].appendChild(pill)});
+ const names=sortedSelected(),root=$('emotion-track');root.replaceChildren(),quarters={};
+ ['red','yellow','blue','green'].forEach(zone=>{
+  const section=el('section',undefined,'mood-quadrant mood-quadrant--'+zone);
+  section.appendChild(el('h4',ZONES[zone].title,'quadrant-title'));
+  const chips=el('div',undefined,'quadrant-choices');section.appendChild(chips);root.appendChild(section);quarters[zone]=chips
+ });
+ const uncertain=$('emotion-uncertain-track');uncertain.replaceChildren();
+ names.forEach(name=>{
+  const zone=quadrantOf(positionFor(name)),button=el('button',name,'track-feeling');button.type='button';button.setAttribute('aria-pressed',String(focusedFeeling===name));button.onclick=()=>{focusedFeeling=name;renderPath()};
+  if(zone==='unsure')uncertain.appendChild(button);else quarters[zone].appendChild(button)
+ });
+ if(uncertain.childElementCount)uncertain.prepend(el('h4','Not placed yet — explore at your own pace','quadrant-title'));
+ uncertain.hidden=uncertain.childElementCount===0;
  const explorer=$('emotion-explorer'),help=$('emotion-path-help');
- if(!list.length){explorer.hidden=true;focusedFeeling=null;help.textContent='Choose a feeling above. Your selected words will appear across the spectrum.';return}
- if(!focusedFeeling||!selected.has(focusedFeeling))focusedFeeling=list[0];
+ if(!names.length){focusedFeeling=null;explorer.hidden=true;help.textContent='Select a feeling above to place it on the map.';return}
+ if(!focusedFeeling||!selected.has(focusedFeeling))focusedFeeling=names[0];
  explorer.hidden=false;
- const idx=list.indexOf(focusedFeeling);
+ const i=names.indexOf(focusedFeeling);$('emotion-prev').disabled=i===0;$('emotion-next').disabled=i===names.length-1;
  $('emotion-focus-label').textContent=focusedFeeling;
- $('emotion-prev').disabled=idx===0;$('emotion-next').disabled=idx===list.length-1;
- const value=energyFor(focusedFeeling);$('emotion-energy').value=String(value);
- $('emotion-energy-label').textContent=value<=33?'Low energy':value>=67?'High energy':'In-between / uncertain';
- help.textContent=list.length===1?'Select another feeling to explore the path between them.': 'Move between your selected feelings using Previous and Next. You can adjust where each one sits for you.';
+ const pos=positionFor(focusedFeeling);
+ $('emotion-energy').value=String(pos?pos.energy:50);$('emotion-pleasantness').value=String(pos?pos.pleasantness:50);
+ $('emotion-energy-label').textContent=pos?(pos.energy>=60?'Higher':pos.energy<=40?'Lower':'In-between'):'Not placed';
+ $('emotion-pleasantness-label').textContent=pos?(pos.pleasantness>=60?'More pleasant':pos.pleasantness<=40?'Less pleasant':'In-between'):'Not placed';
+ help.textContent=uncertain.hidden?'These are starting points, not fixed definitions. You can adjust each feeling.':'The words under Still exploring have no assumed position. Use the sliders when you are ready.'
 }
-$('emotion-prev').addEventListener('click',()=>{const list=sortedSelected(),idx=list.indexOf(focusedFeeling);if(idx>0){focusedFeeling=list[idx-1];renderPath()}});
-$('emotion-next').addEventListener('click',()=>{const list=sortedSelected(),idx=list.indexOf(focusedFeeling);if(idx<list.length-1){focusedFeeling=list[idx+1];renderPath()}});
-$('emotion-energy').addEventListener('input',e=>{if(!focusedFeeling)return;energyPositions[focusedFeeling]=Number(e.target.value);renderPath()});
-$('add-emotion-form').addEventListener('submit',e=>{
- e.preventDefault();const input=$('custom-emotion'),name=input.value.trim().replace(/\s+/g,' '),energy=Number($('custom-emotion-energy').value);
- if(!name)return;const existing=[...allEmotions().keys()].find(x=>x.toLocaleLowerCase()===name.toLocaleLowerCase());
- if(!existing){if(customFeelings.length>=80){message('custom-emotion-status','You have reached the current limit of 80 custom words.');return}
-  customFeelings.push({name,energy});try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(customFeelings))}catch(err){message('custom-emotion-status','The feeling was added here, but browser storage is unavailable.')}
- }const word=existing||name;selected.add(word);focusedFeeling=word;energyPositions[word]=existing?energyFor(word):energy;
- input.value='';message('custom-emotion-status',existing?'This feeling was already available. It is now selected.':'Added to your personal feelings list and selected.');renderGroups()
-});
-
+$('emotion-prev').onclick=()=>{const a=sortedSelected(),i=a.indexOf(focusedFeeling);if(i>0){focusedFeeling=a[i-1];renderPath()}};
+$('emotion-next').onclick=()=>{const a=sortedSelected(),i=a.indexOf(focusedFeeling);if(i<a.length-1){focusedFeeling=a[i+1];renderPath()}};
+function setAxis(axis,value){if(!focusedFeeling)return;axisPositions[focusedFeeling]={...(positionFor(focusedFeeling)||{energy:50,pleasantness:50}),[axis]:clampAxis(value)};renderPath()}
+$('emotion-energy').oninput=e=>setAxis('energy',e.target.value);
+$('emotion-pleasantness').oninput=e=>setAxis('pleasantness',e.target.value);
+$('add-emotion-form').onsubmit=e=>{
+ e.preventDefault();const input=$('custom-emotion'),name=input.value.trim().replace(/\s+/g,' '),zone=$('custom-emotion-zone').value;
+ if(!name)return;
+ const existing=[...allEmotions().keys()].find(w=>w.toLocaleLowerCase()===name.toLocaleLowerCase());
+ if(!existing){
+  if(customFeelings.length>=80){message('custom-emotion-status','The personal list currently supports up to 80 words.');return}
+  customFeelings.push({name,zone});
+  try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(customFeelings))}catch(e){message('custom-emotion-status','Added for this visit, but not saved in browser storage.')}
+ }
+ selected.add(existing||name);focusedFeeling=existing||name;input.value='';
+ message('custom-emotion-status',existing?'Already available, and now selected.':'Added and selected. Save your feelings below to record your check-in.');renderGroups()
+};
+function renderSavedFeelings(){
+ const r=record(),ul=$('feeling-history');ul.replaceChildren();
+ let history=Array.isArray(r.feelingHistory)?r.feelingHistory.map((entry,index)=>({...entry,index})):[];
+ if(!history.length&&r.feelings)history=[{...r.feelings,legacy:true,index:-1}];
+ if(!history.length){ul.appendChild(el('li','Nothing saved for this date yet. Select feelings above and save your check-in.','saved-feeling-empty'));return}
+ history.reverse().forEach(entry=>{
+  const li=el('li',undefined,'saved-feeling-entry'),head=el('div',undefined,'saved-feeling-head');
+  let title='Saved check-in';
+  if(entry.createdAt){const d=new Date(entry.createdAt);if(!Number.isNaN(d.getTime()))title='Saved at '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+  head.appendChild(el('strong',title));
+  if(!entry.legacy){const remove=el('button','Delete','saved-feeling-delete');remove.type='button';remove.onclick=()=>{
+    const records=record();records.feelingHistory.splice(entry.index,1);
+    const latest=records.feelingHistory[records.feelingHistory.length-1];
+    if(latest)records.feelings={words:latest.words,body:latest.body,note:latest.note,support:latest.support,positions:latest.positions,energy:latest.energy||{}};else delete records.feelings;
+    if(persist())renderSavedFeelings()
+  };head.appendChild(remove)}
+  li.appendChild(head);
+  const words=el('div',undefined,'saved-feeling-words');(Array.isArray(entry.words)?entry.words:[]).forEach(w=>words.appendChild(el('span',w,'saved-feeling-word')));
+  if(!words.childElementCount)words.appendChild(el('span','No specific feeling word selected','saved-feeling-blank'));
+  li.appendChild(words);
+  [['Body','body'],['Possible cause','note'],['Supportive step','support']].forEach(([label,key])=>{
+    if(entry[key]){const line=el('p',undefined,'saved-feeling-note');line.appendChild(el('strong',label+': '));line.appendChild(document.createTextNode(entry[key]));li.appendChild(line)}
+  });
+  ul.appendChild(li)
+ })
+}
 function renderList(id,items,key){const ul=$(id);ul.replaceChildren();(items||[]).forEach((item,i)=>{let li=el('li');if(key==='plans'){let check=el('input');check.type='checkbox';check.checked=!!item.done;check.setAttribute('aria-label','Complete '+item.text);check.onchange=()=>{record().plans[i].done=check.checked;persist()};li.appendChild(check)}
 const txt=el('span',key==='plans'?item.text:key==='moments'?item.kind+': '+item.text:key==='goals'?(item.kind||'Intention')+' · '+item.text:item.text);li.appendChild(txt);
 const del=el('button','×','icon-btn');del.type='button';del.setAttribute('aria-label','Delete entry');del.onclick=()=>{record()[key].splice(i,1);persist();refresh()};li.appendChild(del);ul.appendChild(li)})}
