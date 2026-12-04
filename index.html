@@ -85,29 +85,53 @@ textarea{resize:vertical;min-height:92px}.row{display:flex;gap:10px;align-items:
 <div class="section-heading"><span class="section-step">05 · Notice &amp; understand</span><h2>Feel &amp; Express</h2><p>Begin by naming what you feel. You can notice more than one feeling at once.</p></div>
 <div class="layout">
 <section class="panel full feeling-panel" aria-labelledby="emotion-spectrum-title">
-<h2 id="emotion-spectrum-title">How am I feeling?</h2>
-<p class="helper">Explore the spectrum from lower energy on the left, through uncertain or in-between feelings, to higher energy on the right. These are descriptions of energy, not good or bad emotions.</p>
-<h3 class="question-heading">Which feelings are here right now?</h3>
-<div id="emotion-groups" aria-label="Feelings grouped by energy"></div>
-<form id="add-emotion-form" class="add-emotion-form"><div class="add-emotion-heading"><h3>Add a feeling in your own words</h3><p>Can't find a word that fits? Add it to your personal feelings list.</p></div>
-<div class="add-emotion-fields"><label for="custom-emotion">Feeling word <input id="custom-emotion" type="text" maxlength="32" required placeholder="e.g. Tender, relieved, restless"></label><label for="custom-emotion-energy">Feels more like <select id="custom-emotion-energy"><option value="50">In-between / uncertain</option><option value="17">Low energy</option><option value="83">High energy</option></select></label><button type="submit" class="btn">Add feeling</button></div><p class="save-status" id="custom-emotion-status" role="status"></p></form>
+<h2 id="emotion-spectrum-title">How am I feeling right now?</h2>
+<p class="helper">Feelings have more than one dimension. Think about <strong>energy</strong> (low to high) and <strong>pleasantness</strong> (less to more comfortable). All feelings are valid; an uncomfortable feeling isn't a bad one.</p>
+<h3 class="question-heading">1 · Choose the feelings that fit</h3>
+<p class="helper">Select as many as you need, or choose “I'm not sure yet.” The four groups below use two dimensions, rather than assuming all low-energy feelings are alike.</p>
+<div id="emotion-groups" aria-label="Feeling words grouped by energy and pleasantness"></div>
+<form id="add-emotion-form" class="add-emotion-form">
+ <h3>Add your own feeling word</h3><p class="helper">If you can't find the right word, add one to your personal list.</p>
+ <div class="add-emotion-fields"><label for="custom-emotion">My feeling
+ <input id="custom-emotion" type="text" maxlength="40" required placeholder="e.g. Disturbed, tender, relieved"></label>
+ <label for="custom-emotion-zone">Where does it feel closest?
+ <select id="custom-emotion-zone"><option value="unsure">I'm not sure yet</option><option value="red">High energy · less pleasant</option><option value="yellow">High energy · more pleasant</option><option value="blue">Low energy · less pleasant</option><option value="green">Low energy · more pleasant</option></select></label>
+ <button type="submit" class="btn">Add feeling</button></div>
+ <div class="save-status" id="custom-emotion-status" role="status"></div>
+</form>
 <div class="feeling-path" aria-labelledby="feeling-path-title">
- <div class="feeling-path-head"><div><span class="section-step">Explore a gentle shift</span><h3 id="feeling-path-title">My feelings along the spectrum</h3></div><p>Choose a selected feeling to explore it. Adjust its position to fit your experience today.</p></div>
- <div class="spectrum-labels" aria-hidden="true"><span>Low energy</span><span>Uncertain / in-between</span><span>High energy</span></div>
- <div class="spectrum-guide" aria-hidden="true"><span></span></div>
- <div id="emotion-track" class="emotion-track" aria-live="polite"></div>
- <div id="emotion-explorer" class="emotion-explorer" hidden>
-  <div class="emotion-focus-row"><div><span class="focus-eyebrow">Currently exploring</span><strong id="emotion-focus-label"></strong></div><div class="emotion-focus-actions"><button type="button" id="emotion-prev" class="btn light" aria-label="Explore previous selected feeling">← Previous</button><button type="button" id="emotion-next" class="btn light" aria-label="Explore next selected feeling">Next →</button></div></div>
-  <label for="emotion-energy">Where does this feeling sit for me today?</label><input id="emotion-energy" type="range" min="0" max="100" step="1" value="50"><div class="spectrum-range-labels"><span>Quieter / lower energy</span><span id="emotion-energy-label">In-between</span><span>More activated / higher energy</span></div>
+ <div class="feeling-path-head"><div><span class="section-step">02 · Explore more deeply</span><h3 id="feeling-path-title">Where do my feelings sit?</h3></div><p>Choose any selected feeling to explore it. The two directions are separate.</p></div>
+ <div class="two-axis-guide"><span><strong>↑ Energy</strong> — more activated above, quieter below</span><span><strong>→ Pleasantness</strong> — less comfortable to the left, more comfortable to the right</span></div>
+ <div class="mood-map-outer">
+  <div class="mood-map-top-label">Higher energy ↑</div>
+  <div id="emotion-track" class="mood-map" aria-label="Four areas of the emotion map"></div>
+  <div class="mood-map-bottom-label">Lower energy ↓</div>
+  <div class="mood-map-x-labels"><span>← Less pleasant</span><span>More pleasant →</span></div>
  </div>
- <p class="spectrum-help" id="emotion-path-help">Choose one or more feeling words above to create your own spectrum.</p>
+ <div id="emotion-uncertain-track" class="uncertain-track" hidden></div>
+ <div id="emotion-explorer" class="emotion-explorer" hidden>
+  <div class="emotion-focus-row"><div><span class="focus-eyebrow">Exploring</span><strong id="emotion-focus-label"></strong></div>
+  <div class="emotion-focus-actions"><button type="button" id="emotion-prev" class="btn light">← Previous</button><button type="button" id="emotion-next" class="btn light">Next →</button></div></div>
+  <div class="emotion-sliders">
+  <label for="emotion-energy">How much energy does this feeling carry?
+  <input id="emotion-energy" type="range" min="0" max="100" step="1" value="50"><span class="axis-ends"><small>Lower</small><strong id="emotion-energy-label">In-between</strong><small>Higher</small></span></label>
+  <label for="emotion-pleasantness">How comfortable does it feel?
+  <input id="emotion-pleasantness" type="range" min="0" max="100" step="1" value="50"><span class="axis-ends"><small>Less pleasant</small><strong id="emotion-pleasantness-label">In-between</strong><small>More pleasant</small></span></label>
+  </div>
+ </div>
+ <p id="emotion-path-help" class="spectrum-help" aria-live="polite">Choose one or more feelings above to start your map.</p>
+ <p class="emotion-reference">This is an original reflection layout based on the two-axis approach used by the <a href="https://rulerapproach.org/ruler-resources-for-families/" target="_blank" rel="noopener noreferrer">Yale Center for Emotional Intelligence's Mood Meter</a>; it is not an official Mood Meter.</p>
 </div>
-<h3 class="question-heading">What do I notice in my body?</h3><label for="emotion-body">Body sensations (optional)</label><textarea id="emotion-body" placeholder="Tightness in my shoulders, warmth, butterflies, or nothing in particular…"></textarea>
-<h3 class="question-heading">What might be behind these feelings?</h3><label for="emotion-context">Thoughts or situations (optional)</label><textarea id="emotion-context" placeholder="What happened? What do I need? It is okay not to know yet."></textarea>
-<h3 class="question-heading">What small step might support me?</h3><label for="emotion-support">A gentle next step (optional)</label><textarea id="emotion-support" placeholder="A breath, rest, talking to someone, making space for this feeling…"></textarea>
-<div class="row"><button type="button" class="btn" id="save-feelings">Save my feelings</button><span class="subtle">Saved only in this browser</span></div><div class="save-status" id="feel-status" role="status"></div>
+<h3 class="question-heading">3 · What do I notice in my body?</h3><label for="emotion-body">Physical sensations (optional)</label><textarea id="emotion-body" placeholder="Tight shoulders, warmth, butterflies, heaviness, or nothing in particular…"></textarea>
+<h3 class="question-heading">4 · What might be behind these feelings?</h3><label for="emotion-context">Thoughts or situations (optional)</label><textarea id="emotion-context" placeholder="What happened? What matters to me? It's okay not to know yet."></textarea>
+<h3 class="question-heading">5 · What would support me?</h3><label for="emotion-support">One gentle next step (optional)</label><textarea id="emotion-support" placeholder="Rest, a short walk, talking with someone, allowing myself to feel…"></textarea>
+<div class="row"><button type="button" class="btn" id="save-feelings">Save feelings &amp; reflection</button><span class="subtle">Private to this browser</span></div><div class="save-status" id="feel-status" role="status" aria-live="polite"></div>
 </section>
-<section class="panel full"><h2>My saved reflections</h2><p class="helper">Your journal writing, emotional check-ins, and reflections for the selected day.</p><ul class="list" id="journal-list"></ul></section>
+<section class="panel full" id="saved-feeling-panel">
+ <h2>Saved feelings &amp; reflections</h2><p class="helper">Every saved check-in appears here with your selected emotions and notes, for the date above. New check-ins won't overwrite earlier ones.</p>
+ <ul class="saved-feelings-list" id="feeling-history"></ul>
+ <h3 class="question-heading">Other journal entries &amp; reflections</h3><ul class="list" id="journal-list"></ul>
+</section>
 </div></div>
 <div hidden id="legacy-plan-controls"><section class="panel"><h2>Plan my day</h2><p class="helper">Choose what matters today. A small step is enough.</p><form id="plan-form" class="plan-entry"><input type="text" id="plan-input" maxlength="240" required placeholder="One thing I would like to do…"><button class="btn" type="submit">Add</button></form><ul class="list" id="plan-list"></ul></section>
 </div>
